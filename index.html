@@ -1652,7 +1652,7 @@ SCENARIOS.klas=(()=>{
     onArrive(id,room){
       const K=S.K2;if(!isStaff(id))return;
       if(atDoor(id)&&!K.seen){K.seen=S.t;S.pawns.dader.known=S.t;K.info={id,t:S.t};
-        popup({from:"Portofoon",who:NAMES(id),cls:"portofoon",title:"Bij lokaal 1.01",quote:"Door het raampje in de deur zie ik de student. Hij is alleen in het lokaal, zit aan een tafel en heeft een tas voor zich. Ik zie iets wat op een wapen lijkt. Hij heeft mij niet gezien."});return;}
+        popup({from:"Portofoon",who:NAMES(id),cls:"portofoon",title:"Bij lokaal 1.01",quote:K.confront?"Ik sta weer op de gang bij de deur. Door het raampje zie ik de student onrustig heen en weer lopen. Hij heeft zijn tas bij zich en weet nu dat wij er zijn.":"Door het raampje in de deur zie ik de student. Hij is alleen in het lokaal, zit aan een tafel en heeft een tas voor zich. Ik zie iets wat op een wapen lijkt. Hij heeft mij niet gezien."});return;}
       if(room==="toilet"&&!K.pan){K.pan=S.t;
         popup({from:"Portofoon",who:NAMES(id),cls:"portofoon",title:"Studenten in paniek",quote:"In de toiletten zit een groepje van vijf studenten in paniek. Ze hebben de wapens ook gezien. Een van hen huilt en wil naar huis.",say:true,
           choices:[["blijf","Hier laten blijven, deur dicht, en iemand blijft bij ze"],["weg","Begeleiden naar buiten, niet langs lokaal 1.01"],["zelf","Ze zelf naar buiten laten gaan"]],
@@ -1663,7 +1663,7 @@ SCENARIOS.klas=(()=>{
     },
     tick(dt){
       const K=S.K2,t=S.t;
-      for(const id of STAFF())if(atDoor(id)&&K.seen){K.doorTime+=dt;if(K.doorTime>40&&!K.doorWarn){K.doorWarn=t;log("Een BHV’er staat lang vlak bij de deur van het lokaal. De student ziet hem en wordt onrustig.",true);
+      for(const id of STAFF())if(atDoor(id)&&K.seen&&!K.confront){K.doorTime+=dt;if(K.doorTime>40&&!K.doorWarn){K.doorWarn=t;log("Een BHV’er staat lang vlak bij de deur van het lokaal. De student ziet hem en wordt onrustig.",true);
         popup({from:"Portofoon",who:NAMES(id),cls:"portofoon",title:"Hij ziet mij",quote:"De student kijkt naar de deur. Hij heeft mij gezien en loopt onrustig heen en weer."});return;}}
       if(S.signalAt!==null&&!K.passed){for(const n of NPCS()){const q=S.pawns[n];if(n!=="dader"&&q.move&&Math.abs(posOf(n).x-DXK)<90&&inRect(posOf(n),ROOMS.gang)){K.passed=S.t;log("Door de slow-whoop lopen mensen door de gang, vlak langs lokaal 1.01.",true);break;}}}
       const pn=S.pawns.pan;if(pn.move&&!K.panPassed&&inRect(posOf("pan"),ROOMS.gang)&&Math.abs(posOf("pan").x-DXK)<90){K.panPassed=S.t;log("De studenten lopen door de gang vlak langs lokaal 1.01.",true);}

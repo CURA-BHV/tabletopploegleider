@@ -1,5 +1,5 @@
 // Verhoog dit nummer bij elke nieuwe versie, dan halen de tablets de update op.
-const VERSIE = "tabletop-v2";
+const VERSIE = "tabletop-v3";
 const BESTANDEN = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png",

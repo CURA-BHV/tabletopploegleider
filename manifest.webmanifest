@@ -1,5 +1,5 @@
 {
-  "name": "Tabletop ploegleider",
+  "name": "Tabletop Ploegleider",
   "short_name": "Tabletop PL",
   "description": "Tabletop-oefening voor BHV-ploegleiders",
   "lang": "nl",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "orientation": "landscape",
   "background_color": "#F3F5F2",
-  "theme_color": "#1C2A2E",
+  "theme_color": "#002b47",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
